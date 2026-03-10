@@ -1,1 +1,1 @@
-web: gunicorn daps_project.wsgi
+web: python manage.py migrate && gunicorn daps_project.wsgi
