@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 4rem auto;">
+    <div class="glass-card">
+        <h2 style="margin-top: 0; margin-bottom: 2rem; color: var(--primary);">Add New Goal</h2>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">
+                    {% if field.name == 'title' %}Goal title
+                    {% elif field.name == 'description' %}Goal description
+                    {% elif field.name == 'deadline' %}Goal date and time
+                    {% elif field.name == 'partner' %}Select partner
+                    {% elif field.name == 'is_partner_goal' %}Set as partner goal?
+                    {% else %}{{ field.label }}{% endif %}
+                </label>
+                {{ field }}
+                {% if field.errors %}
+                <div style="color: #ef4444; font-size: 0.75rem; margin-top: 0.25rem;">{{ field.errors.0 }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem;">Create Goal</button>
+        </form>
+        <p style="text-align: center; margin-top: 1.5rem;">
+            <a href="{% url 'dashboard' %}" style="color: var(--text-muted); text-decoration: none;">Cancel</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
